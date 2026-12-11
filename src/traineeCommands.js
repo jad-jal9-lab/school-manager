@@ -2,6 +2,7 @@ import { saveTraineeData, loadTraineeData } from './storage.js';
 
 function addTrainee() {
   // TODO: Implement the logic
+  const trainees = loadTraineeData();
 }
 
 function updateTrainee() {

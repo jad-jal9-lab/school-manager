@@ -1,6 +1,26 @@
-import { parseCommand } from "./command-parser.js";
+import promptSync from 'prompt-sync';
+import chalk from 'chalk';
+import { parseCommand } from './command-parser.js';
 
-// This is the entry point of your application. 
-// Ask user for input, parse the command, and call the appropriate function from courseCommands.js or traineeCommands.js based on the command.
+const prompt = promptSync({ sigint: true });
 
-console.log('Hello world');
+while (true) {
+  const userInput = prompt('> ');
+
+  if (userInput === 'QUIT' || userInput === 'q') {
+    break;
+  }
+
+  try {
+    const { command, subcommand, args } = parseCommand(userInput);
+    if (command === 'TRAINEE') {
+      // Call trainee commands
+    } else if (command === 'COURSE') {
+      // Call course commands
+    } else {
+      throw new Error('Invalid command');
+    }
+  } catch (error) {
+    console.log(chalk.red('ERROR: ' + error.message));
+  }
+}
