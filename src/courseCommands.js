@@ -1,6 +1,7 @@
+import { generateID, findByID, getTraineeCourses } from './helpers.js';
 import { saveCourseData, loadCourseData, loadTraineeData } from './storage.js';
 
-function validateDate(startDate) {
+export function validateDate(startDate) {
   const date = new Date(startDate);
 
   if (
@@ -20,14 +21,8 @@ export function addCourse(name, startDate) {
   validateDate(startDate);
 
   const courses = loadCourseData();
-  let newCourseID = Math.floor(Math.random() * 100000);
-
-  while (courses.some((c) => c.ID === newCourseID)) {
-    newCourseID = Math.floor(Math.random() * 100000);
-  }
-
   const newCourse = {
-    ID: newCourseID,
+    id: generateID(courses, 'course'),
     name,
     startDate,
     participants: [],
@@ -45,11 +40,7 @@ export function updateCourse(courseId, name, startDate) {
   }
 
   const courses = loadCourseData();
-  const course = courses.find((c) => c.ID === Number(courseId));
-
-  if (!course) {
-    throw new Error(`Course with ID ${courseId} does not exist`);
-  }
+  const course = findByID(courses, courseId, 'Course');
 
   validateDate(startDate);
 
@@ -63,13 +54,9 @@ export function updateCourse(courseId, name, startDate) {
 
 export function deleteCourse(courseId) {
   const courses = loadCourseData();
-  const course = courses.find((c) => c.ID === Number(courseId));
+  const course = findByID(courses, courseId, 'Course');
 
-  if (courseId == null || courseId === '' || !course) {
-    throw new Error(`Course with ID ${courseId} does not exist`);
-  }
-
-  const updatedCourses = courses.filter((c) => c.ID !== Number(courseId));
+  const updatedCourses = courses.filter((c) => c.id !== course.id);
 
   saveCourseData(updatedCourses);
 
@@ -78,13 +65,12 @@ export function deleteCourse(courseId) {
 
 export function fetchCourse(courseId) {
   const courses = loadCourseData();
-  const course = courses.find((c) => c.ID === Number(courseId));
+  const course = findByID(courses, courseId, 'Course');
 
-  if (courseId == null || courseId === '' || !course) {
-    throw new Error(`Course with ID ${courseId} does not exist`);
-  }
-
-  return course;
+  const participants = loadTraineeData().filter((t) =>
+    course.participants.includes(t.id)
+  );
+  return { ...course, participants };
 }
 
 export function fetchAllCourses() {
@@ -93,7 +79,7 @@ export function fetchAllCourses() {
   );
 }
 
-export function joinCourse(courseId, traineeId) {
+function getEnrollmentData(courseId, traineeId) {
   if (
     courseId == null ||
     courseId === '' ||
@@ -106,68 +92,49 @@ export function joinCourse(courseId, traineeId) {
   const courses = loadCourseData();
   const trainees = loadTraineeData();
 
-  const course = courses.find((c) => c.ID === Number(courseId));
-  const trainee = trainees.find((t) => t.ID === Number(traineeId));
+  const course = findByID(courses, courseId, 'Course');
+  const trainee = findByID(trainees, traineeId, 'Trainee');
 
-  if (!course) {
-    throw new Error(`Course with ID ${courseId} does not exist`);
-  }
+  return { courses, course, trainee };
+}
 
-  if (!trainee) {
-    throw new Error(`Trainee with ID ${traineeId} does not exist`);
-  }
+export function isCourseFull(course) {
+  return course.participants.length >= 20;
+}
 
-  if (course.participants.includes(trainee.ID)) {
+export function validateJoin(courses, course, trainee) {
+  if (course.participants.includes(trainee.id)) {
     throw new Error('The Trainee has already joined this course');
   }
 
-  if (course.participants.length >= 20) {
+  if (isCourseFull(course)) {
     throw new Error('The course is full.');
   }
 
-  const joinedCourses = courses.filter((c) =>
-    c.participants.includes(trainee.ID)
-  );
+  const joinedCourses = getTraineeCourses(courses, trainee.id);
 
   if (joinedCourses.length >= 5) {
     throw new Error('A trainee is not allowed to join more than 5 courses.');
   }
+}
 
-  course.participants.push(trainee.ID);
+export function joinCourse(courseId, traineeId) {
+  const { courses, course, trainee } = getEnrollmentData(courseId, traineeId);
+  validateJoin(courses, course, trainee);
+
+  course.participants.push(trainee.id);
   saveCourseData(courses);
 
   return { trainee, course };
 }
 
 export function leaveCourse(courseId, traineeId) {
-  if (
-    courseId == null ||
-    courseId === '' ||
-    traineeId == null ||
-    traineeId === ''
-  ) {
-    throw new Error('Must provide course ID and trainee ID');
-  }
-
-  const courses = loadCourseData();
-  const trainees = loadTraineeData();
-
-  const course = courses.find((c) => c.ID === Number(courseId));
-  const trainee = trainees.find((t) => t.ID === Number(traineeId));
-
-  if (!course) {
-    throw new Error(`Course with ID ${courseId} does not exist`);
-  }
-
-  if (!trainee) {
-    throw new Error(`Trainee with ID ${traineeId} does not exist`);
-  }
-
-  if (!course.participants.includes(trainee.ID)) {
+  const { courses, course, trainee } = getEnrollmentData(courseId, traineeId);
+  if (!course.participants.includes(trainee.id)) {
     throw new Error('The Trainee did not join the course');
   }
 
-  course.participants = course.participants.filter((id) => id !== trainee.ID);
+  course.participants = course.participants.filter((id) => id !== trainee.id);
 
   saveCourseData(courses);
 

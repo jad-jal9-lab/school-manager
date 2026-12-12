@@ -1,4 +1,10 @@
-import { saveTraineeData, loadTraineeData } from './storage.js';
+import { generateID, findByID, getTraineeCourses } from './helpers.js';
+import {
+  saveTraineeData,
+  loadTraineeData,
+  loadCourseData,
+  saveCourseData,
+} from './storage.js';
 
 export function addTrainee(firstName, lastName) {
   if (!firstName || !lastName) {
@@ -6,15 +12,14 @@ export function addTrainee(firstName, lastName) {
   }
 
   const trainees = loadTraineeData();
-  let newtraineeID = Math.floor(Math.random() * 100000);
-
-  while (trainees.some((t) => t.ID === newtraineeID)) {
-    newtraineeID = Math.floor(Math.random() * 100000);
-  }
-
-  const newTrainee = { ID: newtraineeID, firstName, lastName };
+  const newTrainee = {
+    id: generateID(trainees, 'trainee'),
+    firstName,
+    lastName,
+  };
   trainees.push(newTrainee);
   saveTraineeData(trainees);
+  return newTrainee;
 }
 
 export function updateTrainee(traineeId, firstName, lastName) {
@@ -23,46 +28,46 @@ export function updateTrainee(traineeId, firstName, lastName) {
   }
 
   const trainees = loadTraineeData();
-  const trainee = trainees.find((t) => t.ID === Number(traineeId));
-
-  if (!trainee) {
-    throw new Error(`Trainee with ID ${traineeId} does not exist`);
-  }
+  const trainee = findByID(trainees, traineeId, 'Trainee');
 
   trainee.firstName = firstName;
   trainee.lastName = lastName;
   saveTraineeData(trainees);
+  return trainee;
 }
 
 export function deleteTrainee(traineeId) {
   const trainees = loadTraineeData();
 
-  if (
-    traineeId == null ||
-    traineeId === '' ||
-    !trainees.some((t) => t.ID === Number(traineeId))
-  ) {
-    throw new Error(`Trainee with ID ${traineeId} does not exist`);
+  const trainee = findByID(trainees, traineeId, 'Trainee');
+  const updatedTrainees = trainees.filter((t) => t.id !== trainee.id);
+
+  const courses = loadCourseData();
+  const joinedCourses = getTraineeCourses(courses, trainee.id);
+  for (const course of joinedCourses) {
+    course.participants = course.participants.filter((id) => id !== trainee.id);
   }
 
-  const updatedTrainees = trainees.filter((t) => t.ID !== Number(traineeId));
-
+  if (joinedCourses.length > 0) {
+    saveCourseData(courses);
+  }
   saveTraineeData(updatedTrainees);
+  return trainee;
 }
 
 export function fetchTrainee(traineeId) {
   const trainees = loadTraineeData();
-  const trainee = trainees.find((t) => t.ID === Number(traineeId));
+  const trainee = findByID(trainees, traineeId, 'Trainee');
 
-  if (traineeId == null || traineeId === '' || !trainee) {
-    throw new Error(`Trainee with ID ${traineeId} does not exist`);
-  }
+  const courses = getTraineeCourses(loadCourseData(), trainee.id).sort((a, b) =>
+    a.startDate.localeCompare(b.startDate)
+  );
 
-  return trainee;
+  return { ...trainee, courses };
 }
 
 export function fetchAllTrainees() {
-  return loadTraineeData();
+  return loadTraineeData().sort((a, b) => a.lastName.localeCompare(b.lastName));
 }
 
 export function handleTraineeCommand(subcommand, args) {
