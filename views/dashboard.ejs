@@ -1,0 +1,15 @@
+<%- include('partials/header', { title: 'Dashboard' }) %>
+<h1>Dashboard</h1>
+<div class="grid">
+  <section class="card">
+    <h2>Trainees</h2>
+    <p class="metric"><%= trainees.length %></p>
+    <a class="button" href="/trainees">Manage trainees</a>
+  </section>
+  <section class="card">
+    <h2>Courses</h2>
+    <p class="metric"><%= courses.length %></p>
+    <a class="button" href="/courses">Manage courses</a>
+  </section>
+</div>
+<%- include('partials/footer') %>

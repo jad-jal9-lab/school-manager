@@ -1,6 +1,6 @@
-# School Management CLI
+# School Management
 
-This is a template for a school management CLI application. The application will allow users to manage courses and trainees through a command-line interface.
+This is a school management application with both a command-line interface and a server-rendered web UI. The application allows users to manage courses and trainees, and enroll trainees in courses.
 Project specification and requirements can be found in the following link: https://hub.hackyourfuture.nl/core-program-week-7
 
 ## Setup
@@ -9,6 +9,15 @@ Project specification and requirements can be found in the following link: https
 2. Clone the newly created repository to your local machine.
 3. Install the dependencies by running `npm install` in the terminal.
 4. Start the application by running `npm start` in the terminal.
+
+To start the web UI, run:
+
+```bash
+npm run start:web
+```
+
+Then open http://localhost:3000. Set `PORT` to use another port, for example
+`PORT=8080 npm run start:web`.
 
 ## Tests
 
@@ -33,6 +42,7 @@ As you can see, the application is divided into several components:
 - **Course/Trainee Command handler**: Reads the subcommand and calls the appropriate function with the arguments.
 
 - **Storage**: Responsible for saving and loading data from a file. This will be used to persist the courses and trainee data.
+- **Web UI**: Express routes call the same trainee/course operations as the CLI and render HTML with EJS templates. Static CSS is served from `public`.
 
 ## Source files
 
@@ -41,5 +51,18 @@ As you can see, the application is divided into several components:
 - `traineeCommands.js`: Contains functions related to trainee management, such as adding a trainee, listing trainees, etc.
 - `courseCommands.js`: Contains functions related to course management, such as adding a course, listing courses, etc.
 - `storage.js`: Contains functions to save and load data from a JSON file, which will be used to persist the courses and trainee data.
+- `web.js`: Express server entry point and web routes.
+- `views`: EJS pages for the dashboard, trainees, and courses.
+- `public`: Static stylesheets for the web UI.
 
 You may create additional files if needed.
+
+## Web features
+
+The web UI supports:
+
+- Creating, editing, listing, and deleting trainees.
+- Creating, editing, listing, and deleting courses.
+- Joining and leaving courses, subject to the existing capacity and enrollment rules.
+
+The application continues to use `data/trainees.json` and `data/courses.json` for persistence. The web server and CLI should not write to the same files concurrently.

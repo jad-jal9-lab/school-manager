@@ -22,12 +22,12 @@ export function addCourse(name, startDate) {
   const courses = loadCourseData();
   let newCourseID = Math.floor(Math.random() * 100000);
 
-  while (courses.some((c) => c.ID === newCourseID)) {
+  while (courses.some((c) => c.id === newCourseID)) {
     newCourseID = Math.floor(Math.random() * 100000);
   }
 
   const newCourse = {
-    ID: newCourseID,
+    id: newCourseID,
     name,
     startDate,
     participants: [],
@@ -45,7 +45,7 @@ export function updateCourse(courseId, name, startDate) {
   }
 
   const courses = loadCourseData();
-  const course = courses.find((c) => c.ID === Number(courseId));
+  const course = courses.find((c) => c.id === Number(courseId));
 
   if (!course) {
     throw new Error(`Course with ID ${courseId} does not exist`);
@@ -63,13 +63,13 @@ export function updateCourse(courseId, name, startDate) {
 
 export function deleteCourse(courseId) {
   const courses = loadCourseData();
-  const course = courses.find((c) => c.ID === Number(courseId));
+  const course = courses.find((c) => c.id === Number(courseId));
 
   if (courseId == null || courseId === '' || !course) {
     throw new Error(`Course with ID ${courseId} does not exist`);
   }
 
-  const updatedCourses = courses.filter((c) => c.ID !== Number(courseId));
+  const updatedCourses = courses.filter((c) => c.id !== Number(courseId));
 
   saveCourseData(updatedCourses);
 
@@ -78,7 +78,7 @@ export function deleteCourse(courseId) {
 
 export function fetchCourse(courseId) {
   const courses = loadCourseData();
-  const course = courses.find((c) => c.ID === Number(courseId));
+  const course = courses.find((c) => c.id === Number(courseId));
 
   if (courseId == null || courseId === '' || !course) {
     throw new Error(`Course with ID ${courseId} does not exist`);
@@ -106,8 +106,8 @@ export function joinCourse(courseId, traineeId) {
   const courses = loadCourseData();
   const trainees = loadTraineeData();
 
-  const course = courses.find((c) => c.ID === Number(courseId));
-  const trainee = trainees.find((t) => t.ID === Number(traineeId));
+  const course = courses.find((c) => c.id === Number(courseId));
+  const trainee = trainees.find((t) => t.id === Number(traineeId));
 
   if (!course) {
     throw new Error(`Course with ID ${courseId} does not exist`);
@@ -117,7 +117,7 @@ export function joinCourse(courseId, traineeId) {
     throw new Error(`Trainee with ID ${traineeId} does not exist`);
   }
 
-  if (course.participants.includes(trainee.ID)) {
+  if (course.participants.includes(trainee.id)) {
     throw new Error('The Trainee has already joined this course');
   }
 
@@ -126,14 +126,14 @@ export function joinCourse(courseId, traineeId) {
   }
 
   const joinedCourses = courses.filter((c) =>
-    c.participants.includes(trainee.ID)
+    c.participants.includes(trainee.id)
   );
 
   if (joinedCourses.length >= 5) {
     throw new Error('A trainee is not allowed to join more than 5 courses.');
   }
 
-  course.participants.push(trainee.ID);
+  course.participants.push(trainee.id);
   saveCourseData(courses);
 
   return { trainee, course };
@@ -152,8 +152,8 @@ export function leaveCourse(courseId, traineeId) {
   const courses = loadCourseData();
   const trainees = loadTraineeData();
 
-  const course = courses.find((c) => c.ID === Number(courseId));
-  const trainee = trainees.find((t) => t.ID === Number(traineeId));
+  const course = courses.find((c) => c.id === Number(courseId));
+  const trainee = trainees.find((t) => t.id === Number(traineeId));
 
   if (!course) {
     throw new Error(`Course with ID ${courseId} does not exist`);
@@ -163,11 +163,11 @@ export function leaveCourse(courseId, traineeId) {
     throw new Error(`Trainee with ID ${traineeId} does not exist`);
   }
 
-  if (!course.participants.includes(trainee.ID)) {
+  if (!course.participants.includes(trainee.id)) {
     throw new Error('The Trainee did not join the course');
   }
 
-  course.participants = course.participants.filter((id) => id !== trainee.ID);
+  course.participants = course.participants.filter((id) => id !== trainee.id);
 
   saveCourseData(courses);
 

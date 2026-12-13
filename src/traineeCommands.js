@@ -8,13 +8,14 @@ export function addTrainee(firstName, lastName) {
   const trainees = loadTraineeData();
   let newtraineeID = Math.floor(Math.random() * 100000);
 
-  while (trainees.some((t) => t.ID === newtraineeID)) {
+  while (trainees.some((t) => t.id === newtraineeID)) {
     newtraineeID = Math.floor(Math.random() * 100000);
   }
 
-  const newTrainee = { ID: newtraineeID, firstName, lastName };
+  const newTrainee = { id: newtraineeID, firstName, lastName };
   trainees.push(newTrainee);
   saveTraineeData(trainees);
+  return newTrainee;
 }
 
 export function updateTrainee(traineeId, firstName, lastName) {
@@ -23,7 +24,7 @@ export function updateTrainee(traineeId, firstName, lastName) {
   }
 
   const trainees = loadTraineeData();
-  const trainee = trainees.find((t) => t.ID === Number(traineeId));
+  const trainee = trainees.find((t) => t.id === Number(traineeId));
 
   if (!trainee) {
     throw new Error(`Trainee with ID ${traineeId} does not exist`);
@@ -40,19 +41,19 @@ export function deleteTrainee(traineeId) {
   if (
     traineeId == null ||
     traineeId === '' ||
-    !trainees.some((t) => t.ID === Number(traineeId))
+    !trainees.some((t) => t.id === Number(traineeId))
   ) {
     throw new Error(`Trainee with ID ${traineeId} does not exist`);
   }
 
-  const updatedTrainees = trainees.filter((t) => t.ID !== Number(traineeId));
+  const updatedTrainees = trainees.filter((t) => t.id !== Number(traineeId));
 
   saveTraineeData(updatedTrainees);
 }
 
 export function fetchTrainee(traineeId) {
   const trainees = loadTraineeData();
-  const trainee = trainees.find((t) => t.ID === Number(traineeId));
+  const trainee = trainees.find((t) => t.id === Number(traineeId));
 
   if (traineeId == null || traineeId === '' || !trainee) {
     throw new Error(`Trainee with ID ${traineeId} does not exist`);
