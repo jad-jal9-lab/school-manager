@@ -1,38 +1,34 @@
 import fs from 'node:fs';
 
-const TRAINEE_DATA_FILE_PATH = './data/trainees.json';
-const COURSE_DATA_FILE_PATH = './data/courses.json';
-
-export function loadTraineeData() {
+function loadData(type) {
   try {
-    const traineeData = fs.readFileSync(TRAINEE_DATA_FILE_PATH, 'utf8');
-    return JSON.parse(traineeData);
+    const data = fs.readFileSync(`./data/${type}s.json`, 'utf8');
+    return JSON.parse(data);
   } catch (error) {
-    throw new Error('Error loading trainee data: ' + error.message);
+    throw new Error(`Error loading ${type} data: ${error.message}`);
   }
 }
 
-export function saveTraineeData(traineeData) {
+function saveData(type, data) {
   try {
-    fs.writeFileSync(TRAINEE_DATA_FILE_PATH, JSON.stringify(traineeData));
+    fs.writeFileSync(`./data/${type}s.json`, JSON.stringify(data));
   } catch (error) {
-    throw new Error('Error saving trainee data: ' + error.message);
+    throw new Error(`Error saving ${type} data: ${error.message}`);
   }
+}
+
+export function loadTraineeData() {
+  return loadData('trainee');
+}
+
+export function saveTraineeData(trainees) {
+  saveData('trainee', trainees);
 }
 
 export function loadCourseData() {
-  try {
-    const courseData = fs.readFileSync(COURSE_DATA_FILE_PATH, 'utf8');
-    return JSON.parse(courseData);
-  } catch (error) {
-    throw new Error('Error loading course data: ' + error.message);
-  }
+  return loadData('course');
 }
 
-export function saveCourseData(courseData) {
-  try {
-    fs.writeFileSync(COURSE_DATA_FILE_PATH, JSON.stringify(courseData));
-  } catch (error) {
-    throw new Error('Error saving course data: ' + error.message);
-  }
+export function saveCourseData(courses) {
+  saveData('course', courses);
 }
