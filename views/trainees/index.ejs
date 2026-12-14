@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title: 'Trainees' }) %>
+<div class="page-heading">
+  <h1>Trainees</h1>
+  <a class="button" href="/trainees/new">Add trainee</a>
+</div>
+<% if (trainees.length === 0) { %>
+  <p>No trainees yet.</p>
+<% } else { %>
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">All trainees</caption>
+    <thead><tr><th>Name</th><th>ID</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% trainees.forEach((trainee) => { %>
+      <tr>
+        <td><%= trainee.firstName %> <%= trainee.lastName %></td>
+        <td><%= trainee.id %></td>
+        <td class="actions">
+          <a class="link-button" href="/trainees/<%= trainee.id %>/edit">Edit</a>
+          <form method="post" action="/trainees/<%= trainee.id %>/delete">
+            <button class="link-button danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('../partials/footer') %>

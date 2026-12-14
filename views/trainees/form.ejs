@@ -1,0 +1,14 @@
+<%- include('../partials/header', { title }) %>
+<h1><%= title %></h1>
+<% if (error) { %><div class="alert error" role="alert"><%= error %></div><% } %>
+<form class="form-card" method="post" action="<%= formAction %>">
+  <label for="firstName">First name</label>
+  <input id="firstName" name="firstName" value="<%= trainee.firstName || '' %>" required>
+  <label for="lastName">Last name</label>
+  <input id="lastName" name="lastName" value="<%= trainee.lastName || '' %>" required>
+  <div class="form-actions">
+    <button class="button" type="submit">Save</button>
+    <a class="link-button danger" href="/trainees">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>
