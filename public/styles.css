@@ -10,8 +10,36 @@ body { margin: 0; line-height: 1.5; }
 .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .metric { font-size: 2.5rem; margin: .5rem 0 1rem; }
 .button, button { border: 0; border-radius: .35rem; background: #2864d7; color: white; cursor: pointer; display: inline-block; font: inherit; padding: .55rem .85rem; text-decoration: none; }
-.danger { color: #b42318; }
-.link-button { background: none; color: #2864d7; padding: 0; }
+label {
+    font-weight: 600;
+}
+button.danger, a.danger {
+    color: #b42318;
+    text-decoration: none;
+    border: 1px solid #b42318;
+    transition: all .5s;
+    transition-delay: 0.3s;
+
+    &:hover {
+        background: #b42318;
+        color: #fff;
+    }
+}
+.link-button {
+    background: none;
+    color: #2864d7;
+    padding: .55rem 1rem;
+    border-radius: .35rem;
+    border: 1px solid #2864d7;
+    text-decoration: none;
+    transition: all .5s;
+    transition-delay: 0.3s;
+
+    &:hover {
+        background: #2864d7;
+        color: #fff;
+    }
+}
 .actions, .form-actions, .inline { display: flex; align-items: center; gap: .75rem; }
 .form-card { display: grid; gap: .5rem; max-width: 32rem; }
 input, select { border: 1px solid #aeb8c9; border-radius: .35rem; font: inherit; padding: .55rem; }
@@ -23,4 +51,46 @@ th, td { border-bottom: 1px solid #dce2ed; padding: .75rem; text-align: left; }
 .alert { border-radius: .35rem; margin-bottom: 1rem; padding: .75rem 1rem; }
 .error { background: #fee4e2; color: #912018; }
 .sr-only { height: 1px; margin: -1px; overflow: hidden; position: absolute; width: 1px; clip: rect(0, 0, 0, 0); }
+.card {
+    display: flex;
+    flex-direction: column;
+    animation: all .5s ease-out;
+    transition: all .5s ease-out;
+
+    &:hover {
+        box-shadow: 1px 2px 14px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    & > a.button {
+        max-width: fit-content;
+        align-self: flex-end;
+    }
+}
+.form-actions {
+    margin-top: 1rem;
+}
+tr:nth-child(odd) {
+    background: #d3d3d36b;
+}
+
+.trainee-list {
+    display: flex;
+    flex-flow: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 1rem;
+
+    .trainee-name {
+        display: inline-block;
+        font-weight: 550;
+        letter-spacing: 1px;
+    }
+}
+
+.course-intake-wrapper {
+    & > .button {
+        margin-left: 1rem;
+    }
+}
 @media (max-width: 600px) { .site-header { align-items: flex-start; flex-direction: column; gap: .75rem; } .site-header a { margin-left: 0; margin-right: 1rem; } }

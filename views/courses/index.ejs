@@ -19,24 +19,33 @@
     <% if (course.participants.length === 0) { %><p>None yet.</p><% } else { %>
       <ul>
       <% course.participants.forEach((participantId) => { const trainee = trainees.find((item) => item.id === participantId); %>
-        <% if (trainee) { %><li><%= trainee.firstName %> <%= trainee.lastName %> <form class="inline" method="post" action="/courses/<%= course.id %>/leave/<%= trainee.id %>"><button class="link-button" type="submit">Leave</button></form></li><% } %>
+        <% if (trainee) { %><li>
+          <div class="trainee-list">
+            <span class="trainee-name"><%= trainee.firstName %> <%= trainee.lastName %> </span>
+            <form class="inline" method="post" action="/courses/<%= course.id %>/leave/<%= trainee.id %>">
+              <button class="link-button" type="submit">Leave</button>
+            </form>
+          </div>
+        </li><% } %>
       <% }) %>
       </ul>
     <% } %>
     <% if (course.participants.length < 20 && trainees.length > course.participants.length) { %>
     <form class="join-form" method="post" action="/courses/<%= course.id %>/join">
       <label for="trainee-<%= course.id %>">Add trainee</label>
-      <select id="trainee-<%= course.id %>" name="traineeId" required>
-        <option value="">Choose a trainee</option>
-        <% trainees.filter((trainee) => !course.participants.includes(trainee.id)).forEach((trainee) => { %>
-          <option value="<%= trainee.id %>"><%= trainee.firstName %> <%= trainee.lastName %></option>
-        <% }) %>
-      </select>
-      <button class="button" type="submit">Join course</button>
+      <div class="course-intake-wrapper">
+        <select id="trainee-<%= course.id %>" name="traineeId" required>
+          <option value="">Choose a trainee</option>
+          <% trainees.filter((trainee) => !course.participants.includes(trainee.id)).forEach((trainee) => { %>
+            <option value="<%= trainee.id %>"><%= trainee.firstName %> <%= trainee.lastName %></option>
+          <% }) %>
+        </select>
+        <button class="button" type="submit">Join course</button>
+      </div>
     </form>
     <% } %>
     <div class="form-actions">
-      <a href="/courses/<%= course.id %>/edit">Edit</a>
+      <a class="link-button" href="/courses/<%= course.id %>/edit">Edit</a>
       <form method="post" action="/courses/<%= course.id %>/delete"><button class="link-button danger" type="submit">Delete</button></form>
     </div>
   </article>

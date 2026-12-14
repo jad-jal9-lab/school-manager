@@ -16,7 +16,7 @@
         <td><%= trainee.firstName %> <%= trainee.lastName %></td>
         <td><%= trainee.id %></td>
         <td class="actions">
-          <a href="/trainees/<%= trainee.id %>/edit">Edit</a>
+          <a class="link-button" href="/trainees/<%= trainee.id %>/edit">Edit</a>
           <form method="post" action="/trainees/<%= trainee.id %>/delete">
             <button class="link-button danger" type="submit">Delete</button>
           </form>
