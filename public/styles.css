@@ -1,18 +1,23 @@
+/* Shared colors, typography and sizing for every page */
 :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172033; background: #f5f7fb; }
 * { box-sizing: border-box; }
 body { margin: 0; line-height: 1.5; }
+/* Keep the header links aligned with the main content on wide screens. */
 .site-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem max(1rem, calc((100% - 1100px) / 2)); background: #172033; color: white; }
 .site-header a { color: white; text-decoration: none; margin-left: 1rem; }
 .brand { font-weight: 700; margin-left: 0 !important; }
 .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+/* Fit as many cards as the available width allows, then wrap to another row. */
 .grid, .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .card, .form-card { background: white; border: 1px solid #dce2ed; border-radius: .5rem; padding: 1.25rem; }
 .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .metric { font-size: 2.5rem; margin: .5rem 0 1rem; }
+/* Give links and buttons a consistent appearance for primary actions. */
 .button, button { border: 0; border-radius: .35rem; background: #2864d7; color: white; cursor: pointer; display: inline-block; font: inherit; padding: .55rem .85rem; text-decoration: none; }
 label {
     font-weight: 600;
 }
+/* Use red for actions marked as dangerous, including delete buttons. */
 button.danger, a.danger {
     color: #b42318;
     text-decoration: none;
@@ -25,6 +30,7 @@ button.danger, a.danger {
         color: #fff;
     }
 }
+/* Outline secondary actions and fill them on hover. */
 .link-button {
     background: none;
     color: #2864d7;
@@ -40,9 +46,11 @@ button.danger, a.danger {
         color: #fff;
     }
 }
+/* Group related form controls and keep spacing consistent. */
 .actions, .form-actions, .inline { display: flex; align-items: center; gap: .75rem; }
 .form-card { display: grid; gap: .5rem; max-width: 32rem; }
 input, select { border: 1px solid #aeb8c9; border-radius: .35rem; font: inherit; padding: .55rem; }
+/* Allow the table to scroll horizontally inside its wrapper on narrow screens. */
 table { border-collapse: collapse; width: 100%; background: white; }
 th, td { border-bottom: 1px solid #dce2ed; padding: .75rem; text-align: left; }
 .table-wrap { overflow-x: auto; }
@@ -50,7 +58,9 @@ th, td { border-bottom: 1px solid #dce2ed; padding: .75rem; text-align: left; }
 .muted { color: #5c6678; font-size: .9rem; }
 .alert { border-radius: .35rem; margin-bottom: 1rem; padding: .75rem 1rem; }
 .error { background: #fee4e2; color: #912018; }
+/* Keep the table caption available to screen readers while hiding it visually. */
 .sr-only { height: 1px; margin: -1px; overflow: hidden; position: absolute; width: 1px; clip: rect(0, 0, 0, 0); }
+/* Stack card contents and position direct button links at the end of the row. */
 .card {
     display: flex;
     flex-direction: column;
@@ -69,10 +79,12 @@ th, td { border-bottom: 1px solid #dce2ed; padding: .75rem; text-align: left; }
 .form-actions {
     margin-top: 1rem;
 }
+/* Shade alternating rows to make trainee records easier to follow. */
 tr:nth-child(odd) {
     background: #d3d3d36b;
 }
 
+/* Allow a long name and its Leave button to wrap onto separate lines. */
 .trainee-list {
     display: flex;
     flex-flow: row;
@@ -88,9 +100,11 @@ tr:nth-child(odd) {
     }
 }
 
+/* Separate the Join button from the trainee dropdown. */
 .course-intake-wrapper {
     & > .button {
         margin-left: 1rem;
     }
 }
+/* Stack the header and navigation when the screen is 600 pixels wide or less. */
 @media (max-width: 600px) { .site-header { align-items: flex-start; flex-direction: column; gap: .75rem; } .site-header a { margin-left: 0; margin-right: 1rem; } }

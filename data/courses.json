@@ -3,9 +3,25 @@
     "id": 87421,
     "name": "Intro to JavaScript",
     "startDate": "2027-02-01",
-    "participants": [
-      12345,
-      12346
-    ]
+    "participants": [12345]
+  },
+  {
+    "id": 52254,
+    "name": "JAVASCRIPT",
+    "startDate": "2026-12-30",
+    "participants": []
+  },
+  {
+    "id": 74160,
+    "name": "HTML",
+    "startDate": "2027-01-01",
+    "participants": []
+  },
+  { "id": 21625, "name": "C++", "startDate": "2027-01-01", "participants": [] },
+  {
+    "id": 24815,
+    "name": "ENGLISH",
+    "startDate": "2028-01-03",
+    "participants": []
   }
 ]

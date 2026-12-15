@@ -1,12 +1,1 @@
-[
-  {
-    "id": 12345,
-    "firstName": "John",
-    "lastName": "Doe"
-  },
-  {
-    "id": 12346,
-    "firstName": "Jane",
-    "lastName": "Smith"
-  }
-]
+[{"id":12345,"firstName":"John","lastName":"Doe"},{"id":36404,"firstName":"JANE","lastName":"SMITH"},{"id":64121,"firstName":"JAD","lastName":"JALBOUT"},{"id":34043,"firstName":"RAMA","lastName":"SHEKHANI"},{"id":79372,"firstName":"MOHAMMAD","lastName":"TAMIN"},{"id":6486,"firstName":"SAMI","lastName":"HADDAD"},{"id":72622,"firstName":"DONALD","lastName":"TRUMP"},{"id":44198,"firstName":"BASHAR","lastName":"ALASSAD"}]

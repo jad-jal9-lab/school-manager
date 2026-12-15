@@ -1,7 +1,10 @@
 <%- include('../partials/header', { title }) %>
 <h1><%= title %></h1>
+<%# If validation fails, show the error above the submitted values. -%>
 <% if (error) { %><div class="alert error" role="alert"><%= error %></div><% } %>
+<%# The same form creates or edits a trainee depending on the action supplied by the route. -%>
 <form class="form-card" method="post" action="<%= formAction %>">
+<%# Each input name becomes a key in req.body when the user clicks Save. -%>
   <label for="firstName">First name</label>
   <input id="firstName" name="firstName" value="<%= trainee.firstName || '' %>" required>
   <label for="lastName">Last name</label>

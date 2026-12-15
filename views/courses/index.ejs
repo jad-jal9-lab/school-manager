@@ -7,6 +7,7 @@
   <p>No courses yet.</p>
 <% } else { %>
 <div class="cards">
+<%# Build one card per course using the list sorted by start date. -%>
   <% courses.forEach((course) => { %>
   <article class="card">
     <div class="page-heading">
@@ -18,10 +19,12 @@
     <h3>Participants</h3>
     <% if (course.participants.length === 0) { %><p>None yet.</p><% } else { %>
       <ul>
+<%# Match each saved ID with a trainee so the card can display their name. -%>
       <% course.participants.forEach((participantId) => { const trainee = trainees.find((item) => item.id === participantId); %>
         <% if (trainee) { %><li>
           <div class="trainee-list">
             <span class="trainee-name"><%= trainee.firstName %> <%= trainee.lastName %> </span>
+<%# This button belongs to one participant, so the URL includes both IDs. -%>
             <form class="inline" method="post" action="/courses/<%= course.id %>/leave/<%= trainee.id %>">
               <button class="link-button" type="submit">Leave</button>
             </form>
@@ -30,12 +33,14 @@
       <% }) %>
       </ul>
     <% } %>
+<%# Only offer enrollment when there is a free seat and someone left to add. -%>
     <% if (course.participants.length < 20 && trainees.length > course.participants.length) { %>
     <form class="join-form" method="post" action="/courses/<%= course.id %>/join">
       <label for="trainee-<%= course.id %>">Add trainee</label>
       <div class="course-intake-wrapper">
         <select id="trainee-<%= course.id %>" name="traineeId" required>
           <option value="">Choose a trainee</option>
+<%# Exclude current participants. Show names in the menu but submit the selected ID. -%>
           <% trainees.filter((trainee) => !course.participants.includes(trainee.id)).forEach((trainee) => { %>
             <option value="<%= trainee.id %>"><%= trainee.firstName %> <%= trainee.lastName %></option>
           <% }) %>
@@ -44,6 +49,7 @@
       </div>
     </form>
     <% } %>
+<%# These actions apply to the entire course, not an individual enrollment. -%>
     <div class="form-actions">
       <a class="link-button" href="/courses/<%= course.id %>/edit">Edit</a>
       <form method="post" action="/courses/<%= course.id %>/delete"><button class="link-button danger" type="submit">Delete</button></form>
